@@ -28,7 +28,7 @@
     <meta property="og:image:height" content="980">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
-    <meta property="og:url" content="https://ulems.my.id">
+    <meta property="og:url" content="https://www.netlify.com/">
     <meta property="og:site_name" content="Undangan Pernikahan Lalu Fajri Sidiq dan Galuh Trisnaini Rahimah">
 
     <!-- Appearance -->
@@ -76,6 +76,7 @@
     <!-- Custom JS -->
     <script>
         document.addEventListener("DOMContentLoaded", function () {
+            // Maps
             const wrappers = document.querySelectorAll(".map-wrapper");
 
             wrappers.forEach(wrapper => {
@@ -97,11 +98,36 @@
                     text.textContent = address;
                 }
             });
+
+            // Form
+            const form = document.getElementById("myForm");
+            const btn = form.querySelector("button");
+
+            form.addEventListener("input", () => {
+                btn.disabled = !form.checkValidity();
+            });
+
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const name = document.getElementById("form-name").value.trim();
+                const presence = document.getElementById("form-presence").value;
+                const message = document.getElementById("form-message").value.trim();
+
+                const phoneNumber = "6281992939210";
+
+                const text = "*Ucapan & Konfirmasi Presensi*\nNama : " + name + "\nPresensi : " + presence + "\nPesan :\n" + message;
+
+                const waLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
+
+                window.open(waLink, "_blank");
+            });
         });
     </script>
 </head>
 
-<body data-audio="./assets/music/pure-love-304010.mp3" data-confetti="true" data-time="2025-11-26 09:30:00">
+<body data-audio="./assets/music/arvian-dwi-satu-shaf-di-belakangku.mp3" data-confetti="true"
+    data-time="2025-11-26 09:30:00">
 
     <!-- Root Invitation -->
     <div class="row m-0 p-0 opacity-0" id="root">
@@ -582,6 +608,49 @@
                     </div>
                 </section>
 
+                <!-- Message -->
+                <section class="bg-light-dark my-0 pb-0 pt-3">
+                    <div class="container">
+                        <form class="border rounded-5 shadow p-3 mb-2" action="" method="POST" id="myForm">
+                            <h2 class="font-esthetic text-center mt-2 mb-4" style="font-size: 2.25rem;">Ucapan &amp; Doa
+                            </h2>
+
+                            <div class="mb-3">
+                                <label for="form-name" class="form-label my-1"><i
+                                        class="fa-solid fa-person me-2"></i>Nama</label>
+                                <input dir="auto" type="text" class="form-control shadow-sm rounded-4" id="form-name"
+                                    minlength="2" maxlength="50" placeholder="Ketik Nama Anda" autocomplete="name"
+                                    required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="form-presence" class="form-label my-1"><i
+                                        class="fa-solid fa-person-circle-question me-2"></i>Presensi</label>
+                                <select class="form-select shadow-sm rounded-4" id="form-presence" autocomplete="off"
+                                    required>
+                                    <option value="" selected>Konfirmasi Presensi</option>
+                                    <option value="Datang">✔️ Datang</option>
+                                    <option value="Berhalangan">❌ Berhalangan</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="form-message" class="form-label my-1"><i
+                                        class="fa-solid fa-message me-2"></i>Pesan</label>
+                                <textarea dir="auto" class="form-control shadow-sm rounded-4" id="form-message" rows="4"
+                                    minlength="1" maxlength="1000" placeholder="Ketik Ucapan dan Doa" autocomplete="off"
+                                    required></textarea>
+                            </div>
+
+                            <div class="d-grid">
+                                <button class="btn btn-primary btn-sm rounded-4 shadow m-1" disabled>
+                                    <i class="fa-solid fa-paper-plane me-2"></i> Kirim
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
                 <!-- Comment -->
                 <section class="bg-light-dark my-0 pb-0 pt-3" id="comment">
                     <div class="container">
@@ -622,7 +691,8 @@
                                 </div>
 
                                 <label for="form-comment" class="form-label my-1"><i
-                                        class="fa-solid fa-comment me-2"></i>Ucapan &amp; Doa</label>
+                                        class="fa-solid fa-comment me-2"></i>Ucapan
+                                    &amp; Doa</label>
                                 <div class="position-relative">
                                     <button
                                         class="btn btn-secondary btn-sm rounded-4 shadow-sm me-1 my-1 position-absolute bottom-0 end-0"
@@ -682,7 +752,7 @@
                             </div>
                             <div class="col-auto">
                                 <small><i class="fa-solid fa-music me-1"></i><a target="_blank"
-                                        href="https://pixabay.com/music/modern-classical-pure-love-304010">music</a></small>
+                                        href="https://youtu.be/ACEEIS_gCDc?si=AZrnEUwcc9O_XWs5">music</a></small>
                             </div>
                         </div>
                     </div>
